@@ -54,10 +54,11 @@
                             </div>
                             <div class="error"></div>
                             <div class="form loginBox">
-                                <form method="post" action="<c:url value="/account/login"/>" accept-charset="UTF-8">
-                                    <input class="form-control" type="text" placeholder="手机/用户名/邮箱" name="phone">
-                                    <input class="form-control" type="password" placeholder="密码" name="password">
-                                    <input class="btn btn-default btn-login" type="button" value="登陆" onclick="loginAjax()">
+                                <%--action="<c:url value="/account/login"/>"--%>
+                                <form method="post" accept-charset="UTF-8">
+                                    <input id="username" class="form-control" type="text" placeholder="手机/用户名/邮箱" name="username">
+                                    <input id="loginPassword" class="form-control" type="password" placeholder="密码" name="password">
+                                    <input id="loginButton" class="btn btn-default btn-login" type="button" value="登陆">
                                 </form>
                             </div>
                         </div>
@@ -72,7 +73,7 @@
                                     <input id="confirmationPassword" class="form-control" type="password" placeholder="确认密码" name="password_confirmation">
                                     <input id="checkcode" type="text" name="checkCode" placeholder="验证码">
                                     <input id="getCheckCodeButton" type="button" value="免费获取验证码">
-                                    <input id="registerButton" class="btn btn-default btn-register" onclick="registerAjax()" type="submit" value="注册" >
+                                    <input id="registerButton" class="btn btn-default btn-register" type="submit" value="注册" >
                                 </form>
                             </div>
                         </div>
