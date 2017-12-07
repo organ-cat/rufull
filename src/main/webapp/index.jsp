@@ -20,14 +20,22 @@
     <link class="usemin" rel="stylesheet" href="${pageContext.request.contextPath}/css/service/global.css" />
     <link class="usemin" rel="stylesheet" href="${pageContext.request.contextPath}/css/service/homepage.css" />
 
-    <link href="${pageContext.request.contextPath}/css/service/login-register.css" rel="stylesheet" />
+    <link href="${pageContext.request.contextPath}/css/account/login-register.css" rel="stylesheet" />
+    <link href="${pageContext.request.contextPath}/css/account/index.css" rel="stylesheet" />
+    <link href="${pageContext.request.contextPath}/css/normalize.css" rel="stylesheet" />
+    <link href="${pageContext.request.contextPath}/css/style.css" rel="stylesheet" />
+
+
+
     <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
 
     <script src="${pageContext.request.contextPath}/js/service/jquery/jquery-1.10.2.js" type="text/javascript"></script>
+    <script src="${pageContext.request.contextPath}/js/jquery-1.12.4.js" type="text/javascript"></script>
     <script src="${pageContext.request.contextPath}/css/service/bootstrap3/js/bootstrap.js" type="text/javascript"></script>
-    <script src="${pageContext.request.contextPath}/js/service/login-register.js" type="text/javascript"></script>
-    <script>
-    </script>
+    <script src="${pageContext.request.contextPath}/js/account/login-register.js" type="text/javascript"></script>
+    <script src="${pageContext.request.contextPath}/js/account/index.js" type="text/javascript"></script>
+
+    <script src="http://pv.sohu.com/cityjson?ie=utf-8"></script>
 </head>
 <body class="homepage">
 <div class="homepage-container" align="center">
@@ -38,7 +46,7 @@
 
             <div style="widht:1080px;margin-right:50px;align:right;">
                 <div class="row">
-                    <c:if test="${empty user}">
+                    <c:if test="${empty account}">
                     <div class="col-sm-4"></div>
 
                     <div class="col-sm-4">
@@ -52,13 +60,21 @@
                         </a>
                     </div>
                     </c:if>
-                    <c:if test="${!empty user}">
-                        <a href="">
-                        <font color="#f0ffff" size="4px">
-                            <img src="${pageContext.request.contextPath}/image/service/account.png" style="height:20px;width:20px; margin-right:10px;"/>
-                            ${sessionScope.user.nickname}
-                        </font>
-                        </a>
+                    <c:if test="${!empty account}">
+                        <ul id="ulSize">
+                            <c:if test="${account.photo == null}">
+                                <li class="usernameLiImg"><a href="#" class="aLabel"><img class="photoShow" src="http://localhost:8080/rufull/upload/account/photo.jpg" alt="头像" /> <span >${account.username}</span></a></li>
+                            </c:if>
+                            <c:if test="${account.photo != null}">
+                                <li class="usernameLiImg"><a href="#" class="aLabel"><img class="photoShow" src="http://localhost:8080/rufull/upload/account/${account.photo}" alt="头像" /><font size="5px">${account.username}</font></a></li>
+                            </c:if>
+                            <li class="hideImg"><a href="#" class="aLabel"><span class="glyphicon glyphicon-user"></span> 个人中心</a></li>
+                            <li class="hideImg"><a href="#" class="aLabel"><span class="glyphicon glyphicon-star"></span> 我的收藏</a></li>
+                            <li class="hideImg"><a href="#" class="aLabel"><span class="glyphicon glyphicon-map-marker"></span> 我的地址</a></li>
+                            <li class="hideImg"><a href="#" class="aLabel"><span class="glyphicon glyphicon-cog"></span> 安全设置</a></li>
+                            <li class="divider" role="separator"></li>
+                            <li class="hideImg"><a href="${pageContext.request.contextPath}/account/logout" class="aLabel"><span class="glyphicon glyphicon-off"></span> 退出登录</a></li>
+                        </ul>
                     </c:if>
                 </div>
             </div>
@@ -95,6 +111,7 @@
                     <div class="modal-body">
                         <div class="box">
                             <div class="content">
+
                                 <div class="division">
                                     <div class="line l"></div>
                                     <span>其中一个方式</span>
@@ -102,7 +119,7 @@
                                 </div>
                                 <div class="error"></div>
                                 <div class="form loginBox">
-                                    <%--action="<c:url value="/account/login"/>"--%>
+
                                     <form method="post" accept-charset="UTF-8">
                                         <input id="username" class="form-control loi" type="text" placeholder="手机/用户名/邮箱" name="username">
                                         <input id="loginPassword" class="form-control loi" type="password" placeholder="密码" name="password">
@@ -114,14 +131,13 @@
                         <div class="box">
                             <div class="content registerBox" style="display:none;">
                                 <div class="form">
-
                                     <form method="post" action="<c:url value="/account/accountRegister"/>" accept-charset="UTF-8">
-                                        <input id="phone" class=" form-control loi" type="text" placeholder="手机/邮箱" name="phone">
+                                        <input id="phone" class="form-control loi" type="text" placeholder="手机/邮箱" name="phone">
                                         <input id="registerPassword" class="form-control loi" type="password" placeholder="您的密码" name="password">
                                         <input id="confirmationPassword" class="form-control loi" type="password" placeholder="确认密码" name="password_confirmation">
-                                        <input id="checkcode" type="text" class="loi" name="checkCode" placeholder="验证码">
-                                        <input id="getCheckCodeButton" type="button" class="btn btn-default loi" value="免费获取验证码">
-                                        <input id="registerButton" class="btn btn-default btn-register loi" type="submit" value="注册" >
+                                        <input id="checkcode" type="text" class="loh" name="checkCode" placeholder="验证码">
+                                        <input id="getCheckCodeButton" class="loh" type="button" value="免费获取验证码">
+                                        <input id="registerButton" class="btn btn-default btn-register  loi" type="submit" value="注册" >
                                     </form>
                                 </div>
                             </div>
