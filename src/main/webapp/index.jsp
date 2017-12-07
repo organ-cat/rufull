@@ -21,11 +21,20 @@
     <link class="usemin" rel="stylesheet" href="${pageContext.request.contextPath}/css/service/homepage.css" />
 
     <link href="${pageContext.request.contextPath}/css/account/login-register.css" rel="stylesheet" />
+    <link href="${pageContext.request.contextPath}/css/account/index.css" rel="stylesheet" />
+    <link href="${pageContext.request.contextPath}/css/normalize.css" rel="stylesheet" />
+    <link href="${pageContext.request.contextPath}/css/style.css" rel="stylesheet" />
+
+
+
     <link rel="stylesheet" href="http://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
 
     <script src="${pageContext.request.contextPath}/js/service/jquery/jquery-1.10.2.js" type="text/javascript"></script>
+    <script src="${pageContext.request.contextPath}/js/jquery-1.12.4.js" type="text/javascript"></script>
     <script src="${pageContext.request.contextPath}/css/service/bootstrap3/js/bootstrap.js" type="text/javascript"></script>
     <script src="${pageContext.request.contextPath}/js/account/login-register.js" type="text/javascript"></script>
+    <script src="${pageContext.request.contextPath}/js/account/index.js" type="text/javascript"></script>
+
     <script src="http://pv.sohu.com/cityjson?ie=utf-8"></script>
 </head>
 <body class="homepage">
@@ -52,12 +61,20 @@
                     </div>
                     </c:if>
                     <c:if test="${!empty account}">
-                        <a href="">
-                        <font color="#f0ffff" size="4px">
-                            <img src="${pageContext.request.contextPath}/image/service/account.png" style="height:20px;width:20px; margin-right:10px;"/>
-                            ${account.username}
-                        </font>
-                        </a>
+                        <ul id="ulSize">
+                            <c:if test="${account.photo == null}">
+                                <li class="usernameLiImg"><a href="#" class="aLabel"><img class="photoShow" src="http://localhost:8080/rufull/upload/account/photo.jpg" alt="头像" /> <span >${account.username}</span></a></li>
+                            </c:if>
+                            <c:if test="${account.photo != null}">
+                                <li class="usernameLiImg"><a href="#" class="aLabel"><img class="photoShow" src="http://localhost:8080/rufull/upload/account/${account.photo}" alt="头像" /><span >${account.username}</span></a></li>
+                            </c:if>
+                            <li class="hideImg"><a href="#" class="aLabel"><span class="glyphicon glyphicon-user"></span> 个人中心</a></li>
+                            <li class="hideImg"><a href="#" class="aLabel"><span class="glyphicon glyphicon-star"></span> 我的收藏</a></li>
+                            <li class="hideImg"><a href="#" class="aLabel"><span class="glyphicon glyphicon-map-marker"></span> 我的地址</a></li>
+                            <li class="hideImg"><a href="#" class="aLabel"><span class="glyphicon glyphicon-cog"></span> 安全设置</a></li>
+                            <li class="divider" role="separator"></li>
+                            <li class="hideImg"><a href="${pageContext.request.contextPath}/account/logout" class="aLabel"><span class="glyphicon glyphicon-off"></span> 退出登录</a></li>
+                        </ul>
                     </c:if>
                 </div>
             </div>
@@ -106,7 +123,6 @@
                                     <form method="post" accept-charset="UTF-8">
                                         <input id="username" class="form-control loi" type="text" placeholder="手机/用户名/邮箱" name="username">
                                         <input id="loginPassword" class="form-control loi" type="password" placeholder="密码" name="password">
-                                        <input value=""  />
                                         <input id="loginButton" class="btn btn-default loi btn-login" type="button" value="登陆">
                                     </form>
                                 </div>
@@ -143,7 +159,7 @@
         </div>
     </div>
 
-    <footer class="homepage-footer">
+    <footer class="homepage-footer" style="background-color: #00000000">
         <a class="footer-nav" href="" target="_blank">我要开店</a>
         <a class="footer-nav" href="" target="_blank">问题答疑</a>
         <a class="footer-nav" href="" target="_blank">规则中心</a>
