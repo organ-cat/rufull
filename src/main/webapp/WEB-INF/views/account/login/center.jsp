@@ -47,7 +47,7 @@
     <spring:url value="#" var="showProfileUrl"/>
     <spring:url value="/favor" var="showFavorUrl"/>
     <spring:url value="/footprint" var="footprintUrl"/>
-    <spring:url value="/address" var="showAddressUrl"/>
+    <spring:url value="/address/addressManage" var="showAddressUrl"/>
     <spring:url value="/security" var="showSecurityUrl"/>
     <spring:url value="/account/logout" var="logoutUrl"/>
     <spring:url value="/place" var="showPlaceUrl"/>
