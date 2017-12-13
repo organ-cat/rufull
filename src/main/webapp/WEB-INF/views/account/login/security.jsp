@@ -218,9 +218,9 @@
                                             <span class="glyphicon glyphicon-ok-circle isBinded"></span>
                                         </td>
                                         <td class="securityAttru">邮箱验证</td>
-                                        <td class="securityContent">已绑定邮箱${account.email}</td>
+                                        <td class="securityContent">已绑定邮箱</td>
                                         <td class="securityChoose">
-                                            <a href="#">更改邮箱</a>
+                                            <a href="${pageContext.request.contextPath}/account/bindEmailPage">更改邮箱</a>
                                         </td>
                                     </tr>
                                 </table>
