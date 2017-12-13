@@ -21,55 +21,105 @@
     <script src="${pageContext.request.contextPath}/js/system/highcharts.js"></script>
     <script type="text/javascript" src="${pageContext.request.contextPath }/js/system/jquery.js"></script>
     <script type="text/javascript" src="${pageContext.request.contextPath }/js/system/jquery.form.js"></script>
+    <script type="text/javascript" src="${pageContext.request.contextPath }/js/system/indexJs.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/system/xcConfirm.css"/>
+    <script src="${pageContext.request.contextPath}/js/system/xcConfirm.js" type="text/javascript" charset="utf-8"></script>
+    <script src="${pageContext.request.contextPath}/js/system/promptbox.js" type="text/javascript" charset="utf-8"></script>
+    <script type="text/javascript">
+        var editInfosuccess = "${sessionScope.editInfosuccess}";
+        var editInfoerror = "${sessionScope.editInfoerror}";
+    </script>
     <style type="text/css">
-        .sgBtn{width: 135px; height: 35px; line-height: 35px; margin-left: 10px; margin-top: 10px; text-align: center; background-color: #0095D9; color: #FFFFFF; float: left; border-radius: 5px;}
+        .sgBtn {
+            width: 135px;
+            height: 35px;
+            line-height: 35px;
+            margin-left: 10px;
+            margin-top: 10px;
+            text-align: center;
+            background-color: #0095D9;
+            color: #FFFFFF;
+            float: left;
+            border-radius: 5px;
+        }
     </style>
     <script type="text/javascript">
-        function submitImgSize1Upload(){
+        function submitImgSize1Upload() {
 
             //发送ajax上传图片
-            var option={
-                type:'POST',
-                url:'${pageContext.request.contextPath }/manager/resetPhoto',
-                dataType:'text',
-                data:{
-                    fileName : 'file'
+            var option = {
+                type: 'POST',
+                url: '${pageContext.request.contextPath }/manager/resetPhoto',
+                dataType: 'text',
+                data: {
+                    fileName: 'file'
                 },
-                success:function(data){
+                success: function (data) {
 
                     //把json格式的字符串转换成json对象
-                    var jsonObj = JSON.stringify(data);
+                    var jsonObj = $.parseJSON(data);
                     //返回服务器图片路径，把图片路径设置给img标签
-                    $("#imgSize1ImgSrc").attr("src",jsonObj);
-                    $("#imgSize1").val(jsonObj);
+                    $("#imgSize1ImgSrc").attr("src","${pageContext.request.contextPath}/"+jsonObj.path);
+                    //数据库保存相对路径
+                    $("#imgSize1").val(jsonObj.relativePath);
+                    var txt=  "更改头像成功！";
+                    window.wxc.xcConfirm(txt, window.wxc.xcConfirm.typeEnum.success);
                 }
             };
 
             $("#ManagerForm").ajaxSubmit(option);
         }
+        function submitform() {
+            document.Infoform.submit();
+        }
     </script>
 </head>
 
 <body>
-<form id="ManagerForm" action="" method="post" enctype="multipart/form-data">
-<div class="col-sm-3" style="padding-top: 100px;">
-    <div class="panel panel-default" >
-        <div class="panel-heading" style=" padding:3px;height:30px;"  >
-            我的头像
-        </div>
-        <div class="panel-body" id="imgSrc">
-            <p><label></label>
-                <img id="imgSize1ImgSrc" src="{pageContext.request.contextPath}/upload/manager/profile-pic.jpg"  height="200px" width="224px" />
-                <input type="file" style="max-width:224px" id='imgSize1File' name='file' class="file" onchange='submitImgSize1Upload()' />
-                <span class="pos" id="imgSize1FileSpan">请上传图片的大小不超过3MB</span>
-                <input type="hidden" id="imgSize1" name="pic" value="" reg="^.+$" tip="亲！您忘记上传图片了。" />
-            </p>
-
+<form id="ManagerForm" name="Infoform" class="form-inline" action="${pageContext.request.contextPath}/manager/editManagerInfo" method="post" enctype="multipart/form-data">
+    <div class="col-sm-3" style="padding-top: 100px;">
+        <div class="panel panel-default">
+            <div class="panel-heading" style=" padding:3px;height:30px;">
+                我的头像
+            </div>
+            <div class="panel-body" id="imgSrc">
+                <p><label></label>
+                    <img id="imgSize1ImgSrc" src="${pageContext.request.contextPath}/upload/manager/${sessionScope.manager.photo}"  height="250px" width="224px"/>
+                    <input type="file" style="max-width:224px" id='imgSize1File' name='file' class="file"
+                           onchange='submitImgSize1Upload()'/>
+                    <span class="pos" id="imgSize1FileSpan">请上传图片的大小不超过3MB</span>
+                    <input type="hidden" id="imgSize1" name="pic" value="" reg="^.+$" tip="亲！您忘记上传图片了。"/>
+                </p>
+            </div>
         </div>
     </div>
-</div>
-
-
+    <div class="col-sm-8" style="padding-top: 150px;padding-left: 150px">
+        <div class="form-group">
+            <label style="font-size: 20px;" for="username">姓名:</label>
+            <input type="text" class="form-control input-lg" style="min-width: 450px;" id="username"
+                  value="${sessionScope.manager.username}" name = "username" placeholder="请输入姓名！">
+        </div>
+    </div>
+    <div class="col-sm-8" style="padding-top: 20px;padding-left: 150px" >
+        <div class="form-group">
+            <label style="font-size: 20px;" for="phone">手机:</label>
+            <input type="number" class="form-control input-lg" style="min-width: 450px;" id="phone"
+                   value="${sessionScope.manager.phone}" name="phone"  placeholder="1xxxxxxxxxx">
+        </div>
+    </div>
+    <div class="col-sm-8" style="padding-top: 20px;padding-left: 150px" >
+        <div class="form-group">
+            <label style="font-size: 20px;" for="exampleInputEmail2">邮箱:</label>
+            <input type="email" class="form-control input-lg" style="min-width: 450px;" id="exampleInputEmail2"
+                 value="${sessionScope.manager.email}" name=" email"  placeholder="xxxxxxxxx@xxx.com">
+        </div>
+    </div>
+    <div class="col-sm-8" style="padding-top: 20px;padding-left: 150px" >
+        <div class="form-group" style="padding-left: 350px;">
+            <input type="button" onclick="submitform();" class="sgBtn" value="确定修改">
+        </div>
+    </div>
 </form>
 
 </body>
