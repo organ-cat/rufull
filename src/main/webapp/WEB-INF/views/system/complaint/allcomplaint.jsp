@@ -25,11 +25,6 @@
     <script type="text/javascript" src="${pageContext.request.contextPath }/js/system/jquery.form.js"></script>
     <script type="text/javascript" src="${pageContext.request.contextPath }/js/system/indexJs.js"></script>
 
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/system/xcConfirm.css"/>
-    <script src="${pageContext.request.contextPath}/js/system/xcConfirm.js" type="text/javascript"
-            charset="utf-8"></script>
-    <script src="${pageContext.request.contextPath}/js/system/promptbox.js" type="text/javascript"
-            charset="utf-8"></script>
     <script type="text/javascript">
         var isCheckAll = false;
         function swapCheck() {
@@ -45,8 +40,32 @@
                 isCheckAll = true;
             }
         }
+
+
         function getComp(id) {
             window.location.href="${pageContext.request.contextPath}/ManageCom/getAccComp?id="+id;
+        }
+        function completeAll() {
+            var str=document.getElementsByName("id");
+            var obj=str.length;
+            var ids=new Array();
+            for (var i=0;i<obj;i++) {
+                if (str[i].checked == true) {
+                    ids[i] = str[i].value;
+                }
+            }
+            window.location.href="${pageContext.request.contextPath}/ManageCom/replyAllComp?result=1&id="+ids;
+        }
+        function CancelAll() {
+            var str=document.getElementsByName("id");
+            var obj=str.length;
+            var ids=new Array();
+            for (var i=0;i<obj;i++) {
+                if (str[i].checked == true) {
+                    ids[i] = str[i].value;
+                }
+            }
+            window.location.href="${pageContext.request.contextPath}/ManageCom/replyAllComp?result=2&id="+ids;
         }
     </script>
 </head>
@@ -56,8 +75,8 @@
     <div class="col-sm-4">
         <tr>
             <td><input type="checkbox" onclick="swapCheck()"/>&nbsp;&nbsp;全选&nbsp;&nbsp;</td>
-            <td><input type="button" class="btn btn-primary" value="一键处理"/></td>&nbsp;&nbsp;&nbsp;
-            <td><input type="button" class="btn btn-warning" value="一键取消"/></td>
+            <td><input type="button" class="btn btn-primary" onclick="completeAll();" value="一键处理"/></td>&nbsp;&nbsp;&nbsp;
+            <td><input type="button" class="btn btn-warning" onclick="CancelAll()" value="一键取消"/></td>
         </tr>
     </div>
     <div class="panel panel-default">
@@ -76,7 +95,7 @@
             </tr>
             <c:forEach items="${managecomp}" var="list">
                 <tr>
-                    <td><input type="checkbox" class="checkbox" name="id" value="${item.id }"></td>
+                    <td><input type="checkbox" class="checkbox" name="id" value="${list.id }"></td>
                     <c:if test="${list.type==1}">
                         <td>商家已接单但未送餐</td>
                     </c:if>
