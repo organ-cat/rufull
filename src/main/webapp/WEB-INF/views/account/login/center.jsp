@@ -66,7 +66,7 @@
     <spring:url value="/order/cancelRefund" var="cancelRefundOrderUrl"/>
     <spring:url value="/order/confirm" var="confirmOrderUrl"/>
 
-
+    <spring:url value="/shop/showShopDetail" var="showShopDetailUrl"/>
     <spring:url value="/account/deleteFootprint" var="deleteFootprintUrl"/>
     <spring:url value="/account/showshowshow" var="jiangShowShopUrl"/>
 
@@ -218,7 +218,7 @@
                                     <c:forEach items="${footprintList}" var="footprint">
                                         <div class="shoplist">
                                             <a href="${deleteFootprintUrl}?accountId=${account.id}&shopId=${footprint.id}" class="deleteFootprint">删除</a>
-                                            <a href="${jiangShowShopUrl}?shopId=${footprint.id}&accountId=${account.id} " target="_self">
+                                            <a href="${showShopDetailUrl}?shopid=${footprint.id} " target="_self">
                                                 <div class="rstblock-logo">
                                                     <img src="${pageContext.request.contextPath}/upload/account/${footprint.shopPhoto}"
                                                          width="70" height="70" alt="${footprint.shopName}" class="rstblock-logo-icon">
