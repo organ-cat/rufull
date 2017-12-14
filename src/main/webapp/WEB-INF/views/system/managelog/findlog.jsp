@@ -26,14 +26,24 @@
     <script type="text/javascript" src="${pageContext.request.contextPath }/js/system/jquery.js"></script>
     <script type="text/javascript" src="${pageContext.request.contextPath }/js/system/jquery.form.js"></script>
     <script type="text/javascript" src="${pageContext.request.contextPath }/js/system/indexJs.js"></script>
-
+    <script src="${pageContext.request.contextPath }/js/system/laydate/laydate.js"></script>
     <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/system/xcConfirm.css"/>
     <script src="${pageContext.request.contextPath}/js/system/xcConfirm.js" type="text/javascript"
             charset="utf-8"></script>
     <script src="${pageContext.request.contextPath}/js/system/promptbox.js" type="text/javascript"
             charset="utf-8"></script>
     <script type="text/javascript">
+        lay('#version').html('-v'+ laydate.v);
 
+        //执行一个laydate实例
+        laydate.render({
+            elem: '#beginTime'
+            ,type: 'datetime'
+        });
+        laydate.render({
+            elem: '#endTime'
+            ,type: 'datetime'
+        });
         function findLog() {
             document.findLog.submit();
         }
@@ -45,9 +55,9 @@
     <div class="col-sm-12">
         <div class="form-group" style="padding-left: 20%;padding-top: 50px;padding-bottom: 10px;">
 
-            <input  type="text" class="form-control input-lg" id="date-picker"
+            <input  type="text" class="form-control input-lg" id="beginTime" placeholder="请填写开始时间"
                     name="beginTime" style="min-width: 200px;max-width: 200px;">----
-            <input type="text" class="form-control input-lg" id="end"
+            <input type="text" class="form-control input-lg" id="endTime" placeholder="请填写结束时间"
                    name="endTime" style="min-width: 200px;max-width: 200px;">&nbsp;&nbsp;
             <input type="text" class="form-control input-lg"
                    id="findname" name="keyword" style="min-width: 200px;max-width: 200px;" placeholder="请填写查找条件">
