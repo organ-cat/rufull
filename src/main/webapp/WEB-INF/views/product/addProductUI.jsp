@@ -24,6 +24,7 @@
 
 </head>
 <body>
+
 <div class="container">
     <fieldset>
         <legend><h1 class="text-info">商品添加</h1></legend>
@@ -48,7 +49,7 @@
 
             <input type="hidden" name="status" value="0"/>
             <input type="hidden" name="salesVolume" value="0"/>
-
+            <input type="hidden" name="shopId" value="${sessionScope.shop.id}">
             <div class="form-group">
                 <label class="col-sm-4 control-label text-info">商品描述:</label>
                 <div class="col-md-4 tl th">
